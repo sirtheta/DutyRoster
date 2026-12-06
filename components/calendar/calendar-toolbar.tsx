@@ -3,7 +3,7 @@
 import type { RefObject } from "react";
 import type { EntryType } from "@prisma/client";
 import { CalendarDays } from "lucide-react";
-import { TYPE_INFO, ENTRY_TYPES } from "@/lib/entry-types";
+import { TYPE_INFO, ENTRY_TYPES, entryColor, entryTextColor } from "@/lib/entry-types";
 import { Button } from "@/components/ui/button";
 import type { PaintTool } from "./types";
 
@@ -84,11 +84,11 @@ export function CalendarToolbar({
               style={
                 active
                   ? {
-                      backgroundColor: TYPE_INFO[type].color,
-                      color: TYPE_INFO[type].textColor ?? "#fff",
-                      borderColor: TYPE_INFO[type].color,
+                      backgroundColor: entryColor(type),
+                      color: entryTextColor(type),
+                      borderColor: entryColor(type),
                     }
-                  : { borderColor: TYPE_INFO[type].color, color: TYPE_INFO[type].color }
+                  : { borderColor: entryColor(type), color: entryColor(type) }
               }
               title={
                 type === "S" && hasWeekendSelected
