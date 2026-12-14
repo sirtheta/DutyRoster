@@ -196,6 +196,8 @@ const shots: Shot[] = [
         .getByRole("button", { name: "Feiertag bearbeiten" })
         .click();
       await page.waitForSelector("text=Feiertag bearbeiten");
+      // The dialog autofocuses "Von"; drop the selection highlight for the shot.
+      await page.locator("#edit-from").blur();
       await page.waitForTimeout(150);
       await page.screenshot({ path: path.join(OUT_DIR, "holiday-edit-dialog.png") });
     },
@@ -221,12 +223,13 @@ async function main() {
   }
 
   mkdirSync(OUT_DIR, { recursive: true });
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  // Native date inputs follow the browser UI language, not the context locale.
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--lang=de-CH"] });
 
   for (const shot of selected) {
     // Fresh context per shot so each login starts logged out — /login
     // redirects away immediately for an already-authenticated session.
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "de-CH" });
     const page = await context.newPage();
     try {
       await shot.run(page);
