@@ -34,11 +34,11 @@ model User {
   rotationOrder Int      @default(0)
 
   // Two-factor authentication (TOTP)
-  twoFactorEnabled Boolean @default(false)
+  twoFactorEnabled     Boolean @default(false)
   // AES-encrypted (lib/crypto.ts) base32 TOTP secret. Set as soon as setup
   // starts, even before twoFactorEnabled is confirmed true, so a re-scanned
   // QR code during setup stays consistent with the confirmation step.
-  twoFactorSecret  String?
+  twoFactorSecret      String?
   // JSON array of bcrypt-hashed one-time backup codes; consumed via a
   // conditional updateMany keyed on the current JSON value, so two
   // concurrent logins can't both spend the same code.
@@ -170,14 +170,18 @@ model Entry {
 // ── Holidays ────────────────────────────────────────────────────────────────────
 
 model Holiday {
-  id     Int     @id @default(autoincrement())
-  date   String // YYYY-MM-DD
-  name   String
-  canton String?
-  year   Int
+  id      Int     @id @default(autoincrement())
+  date    String // YYYY-MM-DD
+  name    String
+  canton  String?
+  year    Int
+  /// Shared by all days of a manually entered multi-day range (e.g.
+  /// "Betriebsferien") so the range can be listed and edited as one unit.
+  rangeId String?
 
   @@unique([date, canton])
   @@index([year])
+  @@index([rangeId])
 }
 
 // ── Audit log ──────────────────────────────────────────────────────────────────

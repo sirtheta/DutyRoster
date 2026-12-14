@@ -185,6 +185,20 @@ describe("describeAuditLog", () => {
     expect(describeAuditLog(l, userNames)).toBe("Betriebsferien (2026-07-01 – 2026-07-10, 10×)");
   });
 
+  it("describes an edited Holiday range", () => {
+    const l = log({
+      entityType: "Holiday",
+      action: "UPDATE",
+      details: JSON.stringify({
+        before: { from: "2026-07-01", to: "2026-07-10", name: "Betriebsferien" },
+        after: { from: "2026-07-06", to: "2026-07-06", name: "Brückentag", count: 1 },
+      }),
+    });
+    expect(describeAuditLog(l, userNames)).toBe(
+      "Betriebsferien (01.07.2026 – 10.07.2026) → Brückentag (06.07.2026, 1×)"
+    );
+  });
+
   it("describes a Holiday year import", () => {
     const l = log({ entityType: "Holiday", details: JSON.stringify({ year: 2026, canton: "BE", count: 15 }) });
     expect(describeAuditLog(l, userNames)).toBe("2026 (BE), 15×");

@@ -14,6 +14,7 @@ import { PrismaClient, UserRole, EntryType, SwapRequestStatus } from "@prisma/cl
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import { hash } from "bcryptjs";
 import { randomUUID } from "crypto";
+import Holidays from "date-holidays";
 import { runRotation } from "../lib/rotation";
 import { weekRange } from "../lib/week";
 
@@ -114,12 +115,33 @@ async function main() {
     },
   });
 
+  // BE public holidays for 2026 plus a "Betriebsferien" range spanning the
+  // 1st of August, so the /holidays shots show both imported days and an
+  // editable range with a holiday inside it. Kept clear of December so the
+  // swap demo below still finds upcoming S-weeks.
+  const imported = new Holidays("CH", "BE")
+    .getHolidays(2026)
+    .filter((h) => h.type === "public")
+    .map((h) => ({ date: h.date.slice(0, 10), name: h.name, canton: "BE", year: 2026 }));
+  await prisma.holiday.createMany({ data: imported });
+  const importedDates = new Set(imported.map((h) => h.date));
+  const rangeId = randomUUID();
+  const rangeDays: string[] = [];
+  for (let d = new Date("2026-07-27T00:00:00Z"); d <= new Date("2026-08-07T00:00:00Z"); d.setUTCDate(d.getUTCDate() + 1)) {
+    const date = d.toISOString().slice(0, 10);
+    if (!importedDates.has(date)) rangeDays.push(date);
+  }
+  await prisma.holiday.createMany({
+    data: rangeDays.map((date) => ({ date, name: "Betriebsferien", year: 2026, rangeId })),
+  });
+  const holidayDates = new Set([...importedDates, ...rangeDays]);
+
   // Full-year rotation for 2026, admin excluded from the duty queue.
   const rotationInput = rotationUsers.map((u) => ({ userId: created[u.name].id, rotationOrder: u.rotationOrder }));
   const { assignments } = runRotation({
     year: 2026,
     users: rotationInput,
-    holidays: new Set(),
+    holidays: holidayDates,
     blockedDates: new Map(),
     occupiedDates: new Set(),
   });
