@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import prisma from "@/lib/prisma";
 import { appOrigin } from "@/lib/origin";
 import { requireSession } from "@/lib/permissions";
@@ -12,6 +14,7 @@ import { DashboardChart } from "@/components/dashboard-chart";
 import { DutyOverviewCard } from "@/components/duty-overview-card";
 import { IcalSubscribeCard } from "@/components/ical-subscribe-card";
 import { SwapRequestsCard } from "@/components/swap-requests-card";
+import { Button } from "@/components/ui/button";
 
 export default async function DashboardPage({
   searchParams,
@@ -26,7 +29,13 @@ export default async function DashboardPage({
   // 22:00 Swiss time, shifting this week's duty display for evening users.
   const today = todayString();
   const currentYear = today.slice(0, 4);
-  const year = yearParam ? parseInt(yearParam, 10) : parseInt(currentYear, 10);
+  // Same bounds as the calendar page; anything else (garbage, out of range)
+  // falls back to the current year instead of rendering "Dashboard NaN".
+  const parsedYear = yearParam ? parseInt(yearParam, 10) : NaN;
+  const year =
+    Number.isInteger(parsedYear) && parsedYear >= 2000 && parsedYear <= 2100
+      ? parsedYear
+      : parseInt(currentYear, 10);
   const thisWeek = weekRange(parseDate(today)!);
   const nextWeek = weekRange(parseDate(addDays(thisWeek.start, 7))!);
 
@@ -181,14 +190,26 @@ export default async function DashboardPage({
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-xl">Dashboard {year}</h1>
+      <div className="flex items-center gap-2">
+        <Button variant="outline" size="icon" asChild>
+          <Link href={`/dashboard?year=${year - 1}`} aria-label="Vorheriges Jahr">
+            <ChevronLeft className="h-4 w-4" />
+          </Link>
+        </Button>
+        <h1 className="text-xl">Dashboard {year}</h1>
+        <Button variant="outline" size="icon" asChild>
+          <Link href={`/dashboard?year=${year + 1}`} aria-label="Nächstes Jahr">
+            <ChevronRight className="h-4 w-4" />
+          </Link>
+        </Button>
+      </div>
       <DutyOverviewCard
         thisWeek={dutyThisWeek}
         nextWeek={dutyNextWeek}
         uncoveredWeekNumbers={uncovered}
         uncoveredDates={uncoveredDays}
       />
-      <DashboardChart data={data} year={year} />
+      <DashboardChart data={data} />
       <SwapRequestsCard
         myWeeks={myWeeks}
         colleagues={colleagues}
