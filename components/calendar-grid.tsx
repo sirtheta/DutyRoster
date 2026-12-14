@@ -9,7 +9,7 @@ import type { EntryType, UserRole } from "@prisma/client";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { TYPE_INFO } from "@/lib/entry-types";
+import { TYPE_INFO, entryColor, entryTextColor } from "@/lib/entry-types";
 import { datesOfYear, formatDateCH, isWeekend, toDateString, weekdayAbbr } from "@/lib/date";
 import { bulkSetEntriesAction, moveEntryAction, moveEntriesAction } from "@/app/(app)/calendar/[year]/actions";
 import { MONTH_NAMES, cellKey, parseCellKey } from "@/components/calendar/types";
@@ -373,7 +373,6 @@ export function CalendarGrid({
 
   function renderDataCell(u: UserRow, d: string, rowTint: string) {
     const entry = entryMap.get(`${u.id}-${d}`);
-    const info = entry ? TYPE_INFO[entry.type] : undefined;
     const isHoliday = !!holidayNameByDate[d];
     const weekend = isWeekend(d);
     const editable = canEdit(u.id, entry?.type);
@@ -390,14 +389,14 @@ export function CalendarGrid({
     // type's exact color so S/F/etc. look identical for every user.
     const baseBg = isHoliday || weekend ? "var(--muted)" : "var(--background)";
     const today = d === todayDate;
-    let backgroundColor = info
-      ? info.color
+    let backgroundColor = entry
+      ? entryColor(entry.type)
       : `color-mix(in oklch, ${baseBg} 88%, ${rowTint} 12%)`;
     // Nudge every cell in today's column toward the primary color so the
     // current day stands out as a column, on top of its normal type/row tint.
     if (today) backgroundColor = `color-mix(in oklch, ${backgroundColor} 78%, var(--primary) 22%)`;
-    const cellStyle: CSSProperties = info
-      ? { backgroundColor, color: info.textColor ?? "#fff" }
+    const cellStyle: CSSProperties = entry
+      ? { backgroundColor, color: entryTextColor(entry.type) }
       : { backgroundColor };
     return (
       <td

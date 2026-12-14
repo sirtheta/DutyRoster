@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/sirtheta/DutyRoster/compare/DutyRoster-v1.0.1...DutyRoster-v1.0.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* **calendar:** make Homeoffice entries visible in dark mode ([#185](https://github.com/sirtheta/DutyRoster/issues/185)) ([ad866df](https://github.com/sirtheta/DutyRoster/commit/ad866dff72d3b39ed81a8c3d8ee9900f2828f3cc))
+
 ## [1.0.1](https://github.com/sirtheta/DutyRoster/compare/DutyRoster-v1.0.0...DutyRoster-v1.0.1) (2026-11-19)
 
 

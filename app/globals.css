@@ -74,6 +74,13 @@
   --ring: oklch(0.62 0.22 270);
 }
 
+/* Entry-type overrides for dark mode (fallbacks: TYPE_INFO in lib/entry-types.ts).
+   Homeoffice is black/white — black vanishes on the dark background, so invert it. */
+.dark {
+  --entry-h-bg: #e5e7eb;
+  --entry-h-fg: #111827;
+}
+
 /* ─── Blue theme ─────────────────────────────────────────────────────── */
 html[data-color="blue"] {
   --background: oklch(0.99 0.002 220);
