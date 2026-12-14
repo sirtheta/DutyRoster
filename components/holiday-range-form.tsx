@@ -14,7 +14,7 @@ export function HolidayRangeForm() {
     <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle className="text-base">Betriebsferien erfassen</CardTitle>
-        <CardDescription>Erstellt für jeden Tag im Zeitraum einen Feiertag-Eintrag.</CardDescription>
+        <CardDescription>Erfasst den Zeitraum als einen Eintrag, der sich später bearbeiten lässt. Bestehende Feiertage im Zeitraum bleiben erhalten.</CardDescription>
       </CardHeader>
       <CardContent>
         <form action={formAction} className="flex flex-col gap-3">

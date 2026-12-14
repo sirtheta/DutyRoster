@@ -22,6 +22,9 @@ const ALT_MATCH: Record<string, string> = {
   logs: "Logs-Seite mit Liste der Logdateien und Herunterladen-Buttons",
   calendar: "Kalendergitter mit Legende, Heute-Button, Monatskopf und farbigen Diensteinträgen",
   "two-factor-dialog": "Dialog Zwei-Faktor-Authentifizierung aktivieren mit QR-Code",
+  holidays: "Feiertagsseite mit Import-, Hinzufügen- und Betriebsferien-Formular sowie Feiertagsliste",
+  "holidays-editor": "Feiertagsseite in der Editor-Ansicht ohne Verwaltungsformulare",
+  "holiday-edit-dialog": "Dialog Feiertag bearbeiten mit Von, Bis und Name",
 };
 
 function main() {

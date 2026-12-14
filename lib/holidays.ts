@@ -46,23 +46,46 @@ export type HolidayGroup = {
   to: string;
   name: string;
   canton: string | null;
+  rangeId: string | null;
 };
 
 /**
- * Merges consecutive-day holidays with the same name/canton (e.g. a
- * multi-day "Betriebsferien" range or a block of school holidays) into a
- * single group, so the list view can show one range instead of one row per day.
+ * Groups holidays for the list view so a multi-day range shows as one row.
+ * Days sharing a `rangeId` form one group even when other holidays lie in
+ * between (e.g. "Betriebsferien" spanning Christmas). Days without one fall
+ * back to merging consecutive days with the same name/canton (ranges entered
+ * before `rangeId` existed, blocks of imported holidays).
  * Assumes `holidays` is sorted by date ascending.
  */
 export function groupConsecutiveHolidays(holidays: Holiday[]): HolidayGroup[] {
   const groups: HolidayGroup[] = [];
+  const byRange = new Map<string, HolidayGroup>();
+  let lastPlain: HolidayGroup | undefined;
   for (const h of holidays) {
-    const last = groups[groups.length - 1];
-    if (last && last.name === h.name && last.canton === h.canton && addDays(last.to, 1) === h.date) {
-      last.to = h.date;
-      last.ids.push(h.id);
+    if (h.rangeId) {
+      const group = byRange.get(h.rangeId);
+      if (group) {
+        group.to = h.date;
+        group.ids.push(h.id);
+      } else {
+        const created = { ids: [h.id], from: h.date, to: h.date, name: h.name, canton: h.canton, rangeId: h.rangeId };
+        byRange.set(h.rangeId, created);
+        groups.push(created);
+      }
+      continue;
+    }
+    if (
+      lastPlain &&
+      groups[groups.length - 1] === lastPlain &&
+      lastPlain.name === h.name &&
+      lastPlain.canton === h.canton &&
+      addDays(lastPlain.to, 1) === h.date
+    ) {
+      lastPlain.to = h.date;
+      lastPlain.ids.push(h.id);
     } else {
-      groups.push({ ids: [h.id], from: h.date, to: h.date, name: h.name, canton: h.canton });
+      lastPlain = { ids: [h.id], from: h.date, to: h.date, name: h.name, canton: h.canton, rangeId: null };
+      groups.push(lastPlain);
     }
   }
   return groups;

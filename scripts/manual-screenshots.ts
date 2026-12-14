@@ -167,6 +167,40 @@ const shots: Shot[] = [
     },
   },
   {
+    name: "holidays",
+    run: async (page) => {
+      await login(page, ADMIN);
+      await page.goto(`${BASE_URL}/holidays`);
+      await page.waitForSelector("text=Betriebsferien erfassen");
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: path.join(OUT_DIR, "holidays.png"), fullPage: true });
+    },
+  },
+  {
+    name: "holidays-editor",
+    run: async (page) => {
+      await login(page, EDITOR);
+      await page.goto(`${BASE_URL}/holidays`);
+      await page.waitForSelector("text=Betriebsferien");
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: path.join(OUT_DIR, "holidays-editor.png"), fullPage: true });
+    },
+  },
+  {
+    name: "holiday-edit-dialog",
+    run: async (page) => {
+      await login(page, ADMIN);
+      await page.goto(`${BASE_URL}/holidays`);
+      await page
+        .locator("tr", { hasText: "Betriebsferien" })
+        .getByRole("button", { name: "Feiertag bearbeiten" })
+        .click();
+      await page.waitForSelector("text=Feiertag bearbeiten");
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: path.join(OUT_DIR, "holiday-edit-dialog.png") });
+    },
+  },
+  {
     name: "calendar",
     run: async (page) => {
       await login(page, ADMIN);

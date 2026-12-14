@@ -5,6 +5,7 @@ import { HolidayForm } from "@/components/holiday-form";
 import { HolidayRangeForm } from "@/components/holiday-range-form";
 import { HolidayImportForm } from "@/components/holiday-import-form";
 import { HolidayDeleteButton } from "@/components/holiday-delete-button";
+import { HolidayEditDialog } from "@/components/holiday-edit-dialog";
 import { groupConsecutiveHolidays } from "@/lib/holidays";
 import { formatDateCH } from "@/lib/date";
 import { currentYear as currentYearOf } from "@/lib/app-time";
@@ -50,7 +51,9 @@ export default async function HolidaysPage() {
               </TableCell>
               <TableCell>{g.name}</TableCell>
               {isAdmin && (
-                <TableCell className="text-right">
+                <TableCell className="text-right whitespace-nowrap">
+                  {/* Imported (cantonal) holidays are only deletable; re-import would restore the original. */}
+                  {g.canton === null && <HolidayEditDialog group={g} />}
                   <HolidayDeleteButton id={g.ids.length === 1 ? g.ids[0] : g.ids} />
                 </TableCell>
               )}

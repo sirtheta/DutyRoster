@@ -155,6 +155,15 @@ export function describeAuditLog(log: AuditLog, userNames: Map<number, string>):
   }
 
   if (log.entityType === "Holiday") {
+    if (details.before && details.after) {
+      const range = (r: Record<string, unknown>) =>
+        r.from === r.to
+          ? formatDateCH(r.from as string)
+          : `${formatDateCH(r.from as string)} – ${formatDateCH(r.to as string)}`;
+      const b = details.before as Record<string, unknown>;
+      const a = details.after as Record<string, unknown>;
+      return `${b.name} (${range(b)}) → ${a.name} (${range(a)}, ${a.count}×)`;
+    }
     if (details.from && details.to) return `${details.name} (${details.from} – ${details.to}, ${details.count}×)`;
     if (details.year) return `${details.year} (${details.canton}), ${details.count}×`;
     if (details.date) return `${details.name} (${formatDateCH(details.date as string)})`;
