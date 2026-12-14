@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/sirtheta/DutyRoster/compare/DutyRoster-v1.0.2...DutyRoster-v1.1.0) (2026-12-14)
+
+
+### Features
+
+* **holidays:** edit holidays and ranges in place ([#192](https://github.com/sirtheta/DutyRoster/issues/192)) ([f5cdaaa](https://github.com/sirtheta/DutyRoster/commit/f5cdaaa1b970f94bc8f169b5f44226481da204ef))
+
+
+### Bug Fixes
+
+* **dashboard:** switch year with arrow buttons like the calendar ([#190](https://github.com/sirtheta/DutyRoster/issues/190)) ([e98c0f9](https://github.com/sirtheta/DutyRoster/commit/e98c0f92d008251a8bb38ed0b59055df396ab673))
+
 ## [1.0.2](https://github.com/sirtheta/DutyRoster/compare/DutyRoster-v1.0.1...DutyRoster-v1.0.2) (2026-12-06)
 
 
