@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/sirtheta/DutyRoster/compare/DutyRoster-v1.1.0...DutyRoster-v1.1.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependencies, nodemailer 11 and Node 26 ([e8e80df](https://github.com/sirtheta/DutyRoster/commit/e8e80df52e1ac3cfd2b1ebf5fd3e5dab754845cd))
+
 ## [1.1.0](https://github.com/sirtheta/DutyRoster/compare/DutyRoster-v1.0.2...DutyRoster-v1.1.0) (2026-12-14)
 
 
